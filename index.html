@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2b">
+  <title> Sonicwall | Referral Portal</title>
+  <style>
+    :root { color-scheme: light; --navy:#101b2b; --blue:#3267d6; --ink:#172338; --muted:#66758a; --line:#e3e9f1; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; padding:32px 18px; display:grid; place-items:center; background:radial-gradient(circle at 15% 10%,#e6edfb 0,transparent 34%),#f3f6fa; color:var(--ink); font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+    .shell { width:100%; max-width:980px; min-height:590px; display:grid; grid-template-columns:.92fr 1.08fr; overflow:hidden; background:#fff; border:1px solid #e7ecf3; border-radius:26px; box-shadow:0 24px 70px rgba(22,39,66,.12); }
+    .brand-panel { padding:42px; display:flex; flex-direction:column; justify-content:space-between; color:#fff; background:linear-gradient(150deg,#101b2b 0%,#1c3555 100%); position:relative; overflow:hidden; }
+    .brand-panel:after { content:""; position:absolute; width:360px; height:360px; border:1px solid rgba(255,255,255,.12); border-radius:50%; right:-170px; bottom:-150px; box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 75px rgba(255,255,255,.025); }
+    .brand { display:flex; align-items:center; gap:14px; position:relative; z-index:1; }
+    .logo-slot { width:58px; height:58px; border:1px dashed rgba(255,255,255,.58); border-radius:14px; display:grid; place-items:center; color:rgba(255,255,255,.75); font-size:10px; letter-spacing:.08em; text-align:center; flex:0 0 auto; }
+    .company { font-weight:750; letter-spacing:.19em; font-size:15px; }
+    .brand-copy { position:relative; z-index:1; max-width:370px; margin:auto 0; padding:50px 0; }
+    .eyebrow { color:#9dbcf9; text-transform:uppercase; letter-spacing:.18em; font-size:11px; font-weight:700; }
+    .brand-copy h1 { font-size:clamp(32px,4vw,48px); line-height:1.12; letter-spacing:-.04em; margin:16px 0; }
+    .brand-copy p { color:#c5d1e2; line-height:1.75; font-size:15px; margin:0; }
+    .brand-foot { color:#9aabc1; font-size:12px; position:relative; z-index:1; }
+    .form-panel { padding:58px clamp(28px,6vw,72px); display:flex; flex-direction:column; justify-content:center; }
+    .step { display:inline-flex; align-items:center; gap:8px; color:#55719d; font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+    .step:before { content:""; width:7px; height:7px; border-radius:50%; background:#3267d6; box-shadow:0 0 0 4px #e8efff; }
+    h2 { font-size:clamp(28px,3vw,36px); letter-spacing:-.035em; margin:18px 0 10px; color:#172338; }
+    .intro { color:var(--muted); line-height:1.7; margin:0 0 34px; font-size:15px; }
+    label { display:block; font-size:13px; font-weight:700; color:#34445b; margin-bottom:10px; }
+    input { width:100%; height:54px; border:1px solid #d8e0eb; border-radius:12px; padding:0 16px; font:inherit; color:var(--ink); outline:none; transition:border .2s,box-shadow .2s; background:#fbfcfe; }
+    input:focus { border-color:#6d91e7; box-shadow:0 0 0 4px #edf2ff; background:#fff; }
+    input::placeholder { color:#a2adbd; }
+    button { width:100%; height:54px; border:0; border-radius:12px; margin-top:18px; color:#fff; background:var(--blue); font:inherit; font-weight:700; cursor:pointer; box-shadow:0 8px 18px rgba(50,103,214,.2); transition:transform .15s,background .15s; }
+    button:hover { background:#2858bf; transform:translateY(-1px); }
+    button:disabled { opacity:.65; cursor:wait; transform:none; }
+    .error { color:#b42318; min-height:22px; font-size:13px; margin:12px 0 0; }
+    .privacy { margin-top:28px; padding-top:20px; border-top:1px solid var(--line); color:#8793a4; font-size:12px; line-height:1.6; }
+    @media(max-width:720px) { body{padding:14px}.shell{grid-template-columns:1fr;max-width:520px}.brand-panel{min-height:220px;padding:26px}.brand-copy{padding:34px 0 8px}.brand-copy h1{font-size:32px}.brand-foot{display:none}.form-panel{padding:38px 26px 32px} }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="brand-panel" aria-label="Acoustic branding">
+      <div class="brand">
+       <img src="https://pcquest.net/wp-content/uploads/2020/11/SonicWall-Products-300x300.jpg"
+     alt="SonicWall Product Image"
+     width="300"
+     height="300"
+     style="border: 2px solid #ccc; border-radius: 10px;">
+        
+        <div class="company"></div>
+      </div>
+      <div class="brand-copy">
+       
+        <h1>Good connections<br>start here.</h1>
+        <p>Thank you for helping us grow our community. Enter your name to continue to the referral portal.</p>
+      </div>
+      <div class="brand-foot">A better way to connect.</div>
+    </section>
+    <section class="form-panel">
+      <div class="step">Step 1 · Your details</div>
+      <h2>Let’s get started.</h2>
+      <p class="intro">Please tell us your name before continuing.</p>
+      <form id="referral-form" novalidate>
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" maxlength="80" placeholder="Enter your full name" autocomplete="name" required>
+        <button id="continue-button" type="submit">Continue <span aria-hidden="true">→</span></button>
+        <p id="form-error" class="error" role="alert" aria-live="polite"></p>
+      </form>
+  </main>
+
+  <script>
+    // Paste your deployed Google Apps Script Web App URL here.
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxT-WhqqpFBl4nM-3bd502zo8Ps2GO_LhRENMPSuehmemHGDTcZl1icK0URPcmgPova/exec";
+    const NAME_TIMEOUT_MS = 2 * 60 * 1000;
+
+    let publicIp = null;
+    let anonymousSent = false;
+    let namedSent = false;
+    let timerId = null;
+
+    function isConfigured() {
+      return SCRIPT_URL && !SCRIPT_URL.startsWith("PASTE_");
+    }
+
+    // Resolve the visitor's public IP address, as in the original page.
+    const ipPromise = fetch("https://api.ipify.org?format=json")
+      .then(response => response.json())
+      .then(data => { publicIp = data.ip; return data.ip; })
+      .catch(() => "unknown");
+
+    function buildPayload(name) {
+      const now = new Date();
+      return JSON.stringify({
+        name: name,
+        ip: publicIp || "unknown",
+        localTime: now.toString(),
+        utcTime: now.toISOString(),
+        timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || ""
+      });
+    }
+
+    async function sendRecord(name) {
+      if (!isConfigured()) throw new Error("Google Sheets is not configured.");
+      await ipPromise;
+      await fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: buildPayload(name)
+      });
+    }
+
+    function sendRecordOnClose(name) {
+      if (!isConfigured()) return;
+      const body = buildPayload(name);
+      let sent = false;
+      try {
+        sent = navigator.sendBeacon(
+          SCRIPT_URL,
+          new Blob([body], { type: "text/plain;charset=UTF-8" })
+        );
+      } catch (error) {}
+      if (!sent) {
+        try {
+          fetch(SCRIPT_URL, {
+            method: "POST", mode: "no-cors", keepalive: true,
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: body
+          });
+        } catch (error) {}
+      }
+    }
+
+    // Preserve original anonymous tracking: record "*" if no name is supplied within 2 minutes.
+    timerId = setTimeout(() => {
+      if (!namedSent && !anonymousSent) {
+        anonymousSent = true;
+        sendRecord("*").catch(() => {});
+      }
+    }, NAME_TIMEOUT_MS);
+
+    // Also preserve the original close/hidden-page anonymous record.
+    function onLeave() {
+      if (!namedSent && !anonymousSent) {
+        anonymousSent = true;
+        clearTimeout(timerId);
+        sendRecordOnClose("*");
+      }
+    }
+    window.addEventListener("pagehide", onLeave);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") onLeave();
+    });
+
+    const form = document.getElementById("referral-form");
+    const nameInput = document.getElementById("name");
+    const button = document.getElementById("continue-button");
+    const error = document.getElementById("form-error");
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      const name = nameInput.value.trim();
+      error.textContent = "";
+
+      if (!name) {
+        error.textContent = "Please enter your name to continue.";
+        nameInput.focus();
+        return;
+      }
+      if (!isConfigured()) {
+        error.textContent = "The portal is not connected to Google Sheets yet. Add your Apps Script Web App URL first.";
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = "Submitting…";
+      clearTimeout(timerId);
+
+      try {
+        if (!namedSent) {
+          namedSent = true;
+          await sendRecord(name);
+        }
+        sessionStorage.setItem("acousticReferralName", name);
+        window.location.href = "maintenance.html";
+      } catch (err) {
+        namedSent = false;
+        button.disabled = false;
+        button.innerHTML = 'Continue <span aria-hidden="true">→</span>';
+        error.textContent = "We couldn't submit your details. Please check your connection and try again.";
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2b">
+  <title>Sonicwall | Thank You</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; padding: 28px 18px; display: grid; place-items: center; background: #f3f6fa; color: #172338; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { width: 100%; max-width: 760px; padding: 42px clamp(22px, 6vw, 64px) 48px; text-align: center; background: #fff; border: 1px solid #e6ebf2; border-radius: 26px; box-shadow: 0 24px 70px rgba(22,39,66,.10); }
+    .brand { display: flex; justify-content: center; align-items: center; gap: 12px; margin-bottom: 34px; color: #172338; font-size: 14px; font-weight: 800; letter-spacing: .2em; }
+    .brand-mark { width: 34px; height: 34px; border: 1px dashed #9aa9bd; border-radius: 9px; display: grid; place-items: center; color: #71829a; font-size: 8px; letter-spacing: 0; }
+    .art { display: block; width: min(100%, 390px); height: auto; margin: 0 auto 24px; }
+    .status { display: inline-flex; gap: 8px; align-items: center; border-radius: 999px; background: #fff6e5; color: #9a6700; padding: 8px 13px; font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+    .status:before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #e3a008; }
+    h1 { margin: 18px 0 12px; font-size: clamp(29px, 5vw, 42px); letter-spacing: -.04em; }
+    .lead { color: #526176; font-size: 16px; line-height: 1.75; margin: 0 auto; max-width: 530px; }
+    .sub { color: #7c899b; font-size: 14px; line-height: 1.7; max-width: 500px; margin: 10px auto 28px; }
+    a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 11px; color: white; background: #3267d6; text-decoration: none; font-weight: 700; font-size: 14px; }
+    a:hover { background: #2858bf; }
+    footer { color: #9aa5b4; font-size: 11px; margin-top: 34px; }
+  </style>
+</head>
+<body>
+  <main>
+ <img src="https://pcquest.net/wp-content/uploads/2020/11/SonicWall-Products-300x300.jpg"
+     alt="SonicWall Product Image"
+     width="300"
+     height="300"
+     style="border: 2px solid #ccc; border-radius: 10px;">
+
+
+    <img class="art" src="maintenance.svg" alt="Illustration of a team working on website maintenance">
+    <div class="status">Portal under maintenance</div>
+    <h1 id="greeting">Thank you for your interest.</h1>
+    <p class="lead">Thank you for trying to refer someone!</p>
+    <p class="sub">Our referral portal is currently undergoing maintenance. We're working to make your experience better, and appreciate your patience. Please check back soon.</p>
+    <a href="index.html">Back to home</a>
+    <footer>© <span id="year"></span> Sonicwall. All rights reserved.</footer>
+  </main>
+  <script>
+    const submittedName = sessionStorage.getItem("acousticReferralName");
+    if (submittedName) {
+      document.getElementById("greeting").textContent = "Thank you, " + submittedName + ".";
+    }
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
